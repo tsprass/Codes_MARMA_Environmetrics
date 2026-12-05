@@ -148,6 +148,11 @@ fmt_pval <- function(x) {
   sprintf("%.4f", x)
 }
 
+# Classify final optimizer status (Appendix B, Table B1):
+#   - "Converged": initial algorithm succeeded on the final selected model.
+#   - "Fallback" : switched to the backup optimizer and yielded a distinct model.
+#   - "Fail"     : backup optimizer produced the exact same model as the other run
+#                  (detected via duplicated fit metrics excluding RNG-based DL/WB).
 cols_for_dup <- setdiff(names(results), c("key", "method1", "DL", "DL2", "WB"))
 
 tab_data <- results %>%
@@ -1025,6 +1030,8 @@ for (i in seq_len(nrow(best_models))) {
   cat(sprintf("Computing %d bootstrap PI paths for best %s (%s) on %d cores...\n",
               n_boot, fam, row_i$key, n_cores))
 
+  # KARMA parameterizes Kumaraswamy by its median (rho = 0.5) on (0, 1);
+  # MARMA and BARMA are parameterized by their conditional mean.
   ics <- if (fam == "KARMA") {
     boot_IC(
       bt, model0 = dist_model[[fam]], newdata = xx,

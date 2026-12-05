@@ -52,7 +52,9 @@ seed          <- 1234L
 n_cores       <- 7L    # or max(1L, parallel::detectCores() - 1L)
 include_phi08 <- FALSE # TRUE includes Cases 2, 5, 7 (|phi| = 0.8)
 
-# All 9 parameter configurations (preserving Case IDs 1 to 9 from Table 1 / Fig. 5)
+# All 9 parameter configurations (preserving Case IDs 1 to 9 from Table 1 / Fig. 5).
+# Case 5 (alpha = 0.5, phi = 0.8, theta = -0.2) uses a slightly looser boundary
+# threshold (1 - 1e-10) because realizations frequently approach 1.
 scenarios_all <- data.frame(
   case      = 1:9,
   alpha     = c(0.5,  0.5,  0.5,  0.5,  0.5,  1.0,  1.0,  1.0,  1.0),
@@ -87,6 +89,9 @@ ic_create <- function(fits, xr, ptrue, r, case_id, ns, n_boot, burn,
     boot_est <- matrix(NA_real_, nrow = n_boot, ncol = 4L)
     failed   <- FALSE
 
+    # Generate n_boot parametric bootstrap samples from the fitted PMLE (coefs)
+    # and refit MARMA(1, 1) to each. A fail-safe halts after max_tries = 50
+    # consecutive degenerate/failed draws, recording NA for this (replica, n).
     for (j in seq_len(n_boot)) {
       flag <- TRUE
       ntry <- 1L

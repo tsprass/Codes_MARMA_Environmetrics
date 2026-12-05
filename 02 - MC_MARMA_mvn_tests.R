@@ -38,6 +38,8 @@ library(MVN)
   suppressWarnings(as.numeric(s))
 }
 
+# Run one bivariate normality test and return its p-value + flagged outlier row indices.
+# MVN >= 6.0 renamed arguments and output slots from camelCase to snake_case.
 run_mvn_pair <- function(dat, test_name) {
   mvn_ver <- packageVersion("MVN")
   if (mvn_ver >= "6.0.0") {

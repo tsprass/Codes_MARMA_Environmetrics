@@ -184,14 +184,19 @@ boot_IC <- function(fit.object, n.pred, n.boot, newdata = NULL,
                     model0 = "MATSU",
                     g = function(x) log(-log(1 - x)),
                     lower = 0, upper = 1, seed = 1234L, ...) {
+  # Inner helper: simulate one h-step-ahead bootstrap path by iteratively
+  # predicting mu_{n+j}, drawing Y^(b)_{n+j} from the conditional distribution,
+  # and appending it to a local copy of the BTSR fit object (Section 4.3, Eq. 8).
   .aug.pred <- function(fit, n.pred, newdata, g, model0, lower, upper, ntry = 500L, ...) {
     out <- numeric(n.pred)
     has_xreg <- !is.null(newdata)
     if (has_xreg) newdata <- as.matrix(newdata)
 
+    # Dispersion/shape parameter nu is present for KARMA/BARMA, absent for MARMA
     nu <- if ("nu" %in% names(stats::coef(fit))) fit$coefficients["nu"] else NULL
 
     for (j in seq_len(n.pred)) {
+      # Step 1: 1-step-ahead conditional mean/median forecast using current augmented history
       if (has_xreg) {
         pred <- stats::predict(fit, nnew = 1, newdata = matrix(newdata[j, ], nrow = 1))
       } else {
@@ -199,6 +204,8 @@ boot_IC <- function(fit.object, n.pred, n.boot, newdata = NULL,
       }
       mu.pred <- min(max(as.numeric(pred$forecast["mut"]), lower), upper)
 
+      # Step 2: draw a valid observation strictly inside (lower, upper); fall back
+      # to mu.pred after ntry failed attempts to avoid infinite loops near boundaries
       fg <- TRUE
       ct <- 0L
       while (fg) {
@@ -223,6 +230,9 @@ boot_IC <- function(fit.object, n.pred, n.boot, newdata = NULL,
         }
       }
 
+      # Step 3: update the BTSR fit object so the next predict() call conditions on
+      # the simulated observation and innovation r_t = g(Y_t) - eta_t.
+      # Note: fit$n MUST stay integer for BTSR's underlying FORTRAN routines.
       if (has_xreg) fit$xreg <- rbind(fit$xreg, newdata[j, ])
 
       out[j] <- y.pred
