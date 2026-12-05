@@ -81,7 +81,7 @@ install.packages(c(
 
 > **Linux note:** Installing `MVN` compiles `gsl` and `energy`, which requires the GNU Scientific Library headers (`sudo apt install libgsl-dev` on Ubuntu/Debian).
 
-> **Reproducibility note:** The results reported in the published paper were obtained using an earlier version of the `BTSR` package (under R 4.3.1), which has since undergone updates and bug fixes. Consequently, re-running the simulations and estimation routines with newer versions of `BTSR` and dependent packages may yield numerical or diagnostic differences relative to the published tables and figures.
+> **Reproducibility note:** The scripts in this repository were refactored and standardized for publication (including reproducible parallel random number generation via `doRNG`). While the results reported in the published paper were obtained using an earlier version of the `BTSR` package (under R 4.3.1), the pre-computed outputs, tables, and figures included in this repository were generated using a newer version of `BTSR`, which has since undergone updates and bug fixes. Consequently, numerical or diagnostic differences may appear relative to the published tables and figures, without altering the main conclusions of the paper.
 
 ---
 
