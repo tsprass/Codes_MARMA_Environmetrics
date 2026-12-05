@@ -1,0 +1,69 @@
+\begin{table}[ht]
+\centering
+\caption{Comparison of goodness-of-fit metrics, in-sample accuracy, and diagnostic validation for all 36 GARMA configurations. Best results within each model family are highlighted in bold.}
+\label{tab:goodness_fit_diag}\vskip 0.5\baselineskip
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll c cccc ccc}
+\toprule
+\multicolumn{4}{c}{} & \textbf{Valid?} & \multicolumn{4}{c}{\textbf{Goodness-of-Fit}} & \multicolumn{3}{c}{\textbf{In-Sample Accuracy}} \\
+\cmidrule(lr){5-5} \cmidrule(lr){6-9} \cmidrule(lr){10-12}
+\textbf{Model} & \textbf{Link} & \textbf{Reg?} & \textbf{Algo} & \textbf{DL/SF} & \textbf{AIC} & \textbf{BIC} & \textbf{HQC} & \textbf{LogLik} & \textbf{RMSE} & \textbf{MAPE} & \textbf{MDA} \\
+\midrule
+\multirow{12}{*}{\rotatebox[origin=c]{90}{\textbf{MARMA}}} & \multirow{4}{*}{logit} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & -1012.0 & -997.8 & -1013.1 & 510.0 & 0.0076 & 0.0063 & 0.6965 \\
+ & & & NM & $\times$/\checkmark & -1012.2 & -997.9 & -1013.3 & 510.1 & 0.0077 & 0.0064 & 0.7354 \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/\checkmark & -1012.1 & -1001.4 & -1012.9 & 509.0 & 0.0081 & 0.0072 & 0.5642 \\
+ & & & NM & $\times$/\checkmark & -1012.0 & -997.8 & -1013.1 & 510.0 & 0.0076 & 0.0065 & 0.6693 \\
+\cmidrule{2-12}
+ & \multirow{4}{*}{loglog} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & -1012.1 & -997.8 & -1013.2 & 510.0 & 0.0076 & 0.0063 & 0.6926 \\
+ & & & NM & $\times$/\checkmark & -1012.1 & -997.9 & -1013.3 & 510.1 & 0.0078 & 0.0065 & 0.7393 \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/\checkmark & -1012.2 & -1001.6 & -1013.1 & 509.1 & 0.0084 & 0.0074 & 0.5798 \\
+ & & & NM & $\times$/\checkmark & -1012.4 & -998.2 & -1013.6 & 510.2 & 0.0072 & \textbf{0.0060} & 0.7004 \\
+\cmidrule{2-12}
+ & \multirow{4}{*}{cloglog} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & \textbf{-1013.9} & \textbf{-1006.8} & \textbf{-1014.4} & 508.9 & 0.0094 & 0.0078 & 0.7121 \\
+ & & & NM & $\times$/\checkmark & -1012.2 & -998.0 & -1013.3 & 510.1 & 0.0077 & 0.0064 & \textbf{0.7432} \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/\checkmark & -1012.0 & -1001.3 & -1012.8 & 509.0 & 0.0083 & 0.0073 & 0.5798 \\
+ & & & NM & $\times$/\checkmark & -1010.6 & -992.8 & -1012.0 & \textbf{510.3} & \textbf{0.0071} & 0.0061 & 0.7160 \\
+\midrule
+\multirow{12}{*}{\rotatebox[origin=c]{90}{\textbf{KARMA}}} & \multirow{4}{*}{logit} & \multirow{2}{*}{Yes} & L & $\times$/$\times$ & -1793.4 & -1768.5 & -1795.4 & 903.7 & 0.0074 & 0.0063 & 0.7237 \\
+ & & & NM & $\times$/$\times$ & -1568.8 & -1536.8 & -1571.4 & 793.4 & 0.0101 & 0.0083 & 0.6187 \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/$\times$ & -1802.1 & -1777.2 & -1804.1 & 908.1 & 0.0070 & 0.0060 & \textbf{0.7393} \\
+ & & & NM & $\times$/$\times$ & -1795.9 & -1771.0 & -1797.9 & 905.0 & 0.0072 & 0.0061 & \textbf{0.7393} \\
+\cmidrule{2-12}
+ & \multirow{4}{*}{loglog} & \multirow{2}{*}{Yes} & L & $\times$/$\times$ & -1804.7 & -1776.3 & -1807.0 & 910.4 & 0.0070 & 0.0060 & 0.7082 \\
+ & & & NM & $\times$/$\times$ & -1797.7 & -1769.2 & -1800.0 & 906.8 & 0.0073 & 0.0062 & 0.7276 \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/$\times$ & \textbf{-1813.9} & \textbf{-1781.9} & \textbf{-1816.4} & \textbf{915.9} & \textbf{0.0069} & \textbf{0.0059} & 0.7276 \\
+ & & & NM & $\times$/$\times$ & -1798.6 & -1763.0 & -1801.5 & 909.3 & 0.0070 & 0.0060 & 0.7315 \\
+\cmidrule{2-12}
+ & \multirow{4}{*}{cloglog} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & -1723.2 & -1698.3 & -1725.2 & 868.6 & 0.0088 & 0.0072 & 0.7160 \\
+ & & & NM & \checkmark/$\times$ & -1052.1 & -998.7 & -1056.4 & 541.0 & 0.0180 & 0.0150 & 0.6732 \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/$\times$ & -1769.3 & -1747.9 & -1771.0 & 890.6 & 0.0076 & 0.0066 & 0.7315 \\
+ & & & NM & $\times$/$\times$ & -1771.3 & -1749.9 & -1773.0 & 891.6 & 0.0076 & 0.0066 & 0.7121 \\
+\midrule
+\multirow{12}{*}{\rotatebox[origin=c]{90}{\textbf{$\beta$ARMA}}} & \multirow{4}{*}{logit} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & -1828.9 & -1786.2 & -1832.3 & 926.4 & \textbf{0.0065} & 0.0055 & 0.7626 \\
+ & & & NM & $\times$/\checkmark & -1843.7 & -1808.1 & -1846.5 & 931.8 & 0.0066 & 0.0057 & 0.7665 \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/\checkmark & -1738.7 & -1706.7 & -1741.3 & 878.4 & 0.0069 & 0.0059 & 0.7626 \\
+ & & & NM & $\times$/\checkmark & -1836.2 & -1811.3 & -1838.2 & 925.1 & 0.0069 & 0.0059 & 0.7315 \\
+\cmidrule{2-12}
+ & \multirow{4}{*}{loglog} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & -1829.9 & -1790.8 & -1833.1 & 926.0 & 0.0065 & \textbf{0.0054} & 0.7315 \\
+ & & & NM & \multicolumn{8}{c}{Fail -- Fallback -- same model as L-BFGS-B} \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/\checkmark & -1734.8 & -1706.3 & -1737.1 & 875.4 & 0.0069 & 0.0060 & 0.7549 \\
+ & & & NM & $\times$/\checkmark & \textbf{-1851.0} & \textbf{-1822.5} & \textbf{-1853.2} & \textbf{933.5} & 0.0066 & 0.0057 & 0.7626 \\
+\cmidrule{2-12}
+ & \multirow{4}{*}{cloglog} & \multirow{2}{*}{Yes} & L & $\times$/\checkmark & -1817.7 & -1778.6 & -1820.9 & 919.9 & 0.0070 & 0.0059 & \textbf{0.7782} \\
+ & & & NM & \multicolumn{8}{c}{Fail -- Fallback -- same model as L-BFGS-B} \\
+\cmidrule{3-12}
+ & & \multirow{2}{*}{No} & L & $\times$/\checkmark & -1767.4 & -1735.4 & -1770.0 & 892.7 & 0.0068 & 0.0059 & 0.7510 \\
+ & & & NM & $\times$/\checkmark & -1826.9 & -1802.0 & -1828.9 & 920.4 & 0.0070 & 0.0060 & 0.7665 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

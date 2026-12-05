@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+  \renewcommand{\arraystretch}{1.3}
+  \setlength{\tabcolsep}{3.6pt}
+  \caption{Pairwise bivariate normal testing of the estimated values for $\alpha = 1$, $\beta = -0.5$, $\phi = -0.4$, $\theta = -0.2$. Presented are the $p$-values of the Henze-Zirkler and the Energy test, considering all replicas (top line) and after removal of up to 10 most extreme multivariate outliers.}
+  \centering
+  \small
+  \vspace{.3cm}
+  \begin{tabular}{c|cccccc|cccccc}
+  \multirow{2}{*}{$n$} & \multicolumn{6}{c|}{Henze-Zirkler test} & \multicolumn{6}{c}{Energy test} \\
+  \cline{2-13}
+  & $(\alpha,\beta)$ & $(\alpha,\phi)$ & $(\alpha,\theta)$ & $(\beta,\phi)$ & $(\beta,\theta)$ & $(\phi,\theta)$ & $(\alpha,\beta)$ & $(\alpha,\phi)$ & $(\alpha,\theta)$ & $(\beta,\phi)$ & $(\beta,\theta)$ & $(\phi,\theta)$ \\
+  \hline
+  \multirow{2}{*}{100} & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+  & 0.0020 & 0.0040 & 0.0000 & 0.0090 & 0.0040 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+  \hline
+  \multirow{2}{*}{200} & 0.0210 & 0.0000 & 0.0000 & 0.0730 & 0.0030 & 0.0000 & 0.0020 & 0.0000 & 0.0000 & 0.0020 & 0.0000 & 0.0000 \\
+  & 0.1560 & 0.1330 & 0.0090 & 0.4240 & 0.0610 & 0.0000 & 0.0960 & 0.1220 & 0.0010 & 0.1130 & 0.0180 & 0.0000 \\
+  \hline
+  \multirow{2}{*}{500} & 0.0070 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+  & 0.3390 & 0.4150 & 0.1290 & 0.2370 & 0.2510 & 0.0000 & 0.2490 & 0.3740 & 0.1140 & 0.1160 & 0.2160 & 0.0000 \\
+  \hline
+  \multicolumn{13}{l}{\footnotesize 0.0000 means $p$-value $< 0.001$.}
+  \end{tabular}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:ar_roots}Absolute value of the AR characteristic root ($r$) closest to 1, by model family, regressor inclusion, algorithm, and link function.}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}[t]{llllll}
+\toprule
+Model & Reg? & Algorithm & logit & loglog & cloglog\\
+\midrule
+MARMA & Yes & L-BFGS-B & \textcolor{red}{\emph{1.0353}} & 1.0515 & \multicolumn{1}{c}{-}\\
+MARMA & Yes & Nelder-Mead & 1.0765 & 1.0761 & 1.0829\\
+MARMA & No & L-BFGS-B & 1.0915 & 1.0777 & 1.0714\\
+MARMA & No & Nelder-Mead & 1.0512 & 1.0565 & \textcolor{red}{\emph{1.0227}}\\
+KARMA & Yes & L-BFGS-B & 1.0602 & 1.0725 & 1.0787\\
+KARMA & Yes & Nelder-Mead & \textcolor{red}{\emph{0.9974}} & 1.0549 & 1.1089\\
+KARMA & No & L-BFGS-B & \textcolor{red}{\emph{1.0450}} & \textcolor{red}{\emph{1.0380}} & 1.0749\\
+KARMA & No & Nelder-Mead & 1.0519 & \textcolor{red}{\emph{1.0382}} & 1.0708\\
+BARMA & Yes & L-BFGS-B & \textcolor{red}{\emph{0.9675}} & 0.9456 & \textcolor{red}{\emph{0.9989}}\\
+BARMA & Yes & Nelder-Mead & \textcolor{red}{\emph{1.0440}} & Failed & Failed\\
+BARMA & No & L-BFGS-B & \textcolor{red}{\emph{1.0190}} & \textcolor{red}{\emph{0.9910}} & \textcolor{red}{\emph{0.9859}}\\
+BARMA & No & Nelder-Mead & \textcolor{red}{\emph{1.0377}} & \textcolor{red}{\emph{1.0135}} & \textcolor{red}{\emph{1.0370}}\\
+\bottomrule
+\end{tabular}}
+\end{table}

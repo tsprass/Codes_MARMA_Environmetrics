@@ -1,0 +1,66 @@
+\begin{table}[ht]
+\centering
+\caption{Summary of estimation complexity and numerical stability for all combinations of model family (MARMA, KARMA, $\beta$ARMA), link function (logit, loglog, cloglog), optimization algorithm (L-BFGS-B, Nelder-Mead), and covariate specification (Reg? = Yes with harmonic regressors; No without).}
+\label{tab:stability_report}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}{lll ccc ccccc}
+\toprule
+\textbf{Model} & \textbf{Link} & \textbf{Reg?} & \textbf{Alg.} & \textbf{Stepwise Inst.} & \textbf{Status} & $p$ & $q$ & $r$ & $s$ & $p_{max}$ \\
+\midrule
+\multirow{12}{*}{\rotatebox[origin=c]{90}{\textbf{MARMA}}} & \multirow{4}{*}{logit} & \multirow{2}{*}{Yes} & L-BFGS-B & Low (2) & Converged & 9 & 0 & 1 & 4 & 0.0348 \\
+ & & & Nelder-Mead & Low (11) & Converged & 9 & 0 & 1 & 4 & 0.0868 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (1) & Converged & 7 & 0 & 0 & 3 & 0.0187 \\
+ & & & Nelder-Mead & Low (3) & Converged & 7 & 0 & 0 & 4 & 0.0988 \\
+\cmidrule{2-11}
+ & \multirow{4}{*}{loglog} & \multirow{2}{*}{Yes} & L-BFGS-B & Low (2) & Converged & 9 & 0 & 1 & 4 & 0.0399 \\
+ & & & Nelder-Mead & Low (9) & Converged & 9 & 0 & 1 & 4 & 0.0919 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (3) & Fallback & 7 & 0 & 0 & 3 & 0.0122 \\
+ & & & Nelder-Mead & Low (8) & Converged & 7 & 0 & 0 & 4 & 0.0131 \\
+\cmidrule{2-11}
+ & \multirow{4}{*}{cloglog} & \multirow{2}{*}{Yes} & L-BFGS-B & Low (3) & Converged & 0 & 0 & 1 & 2 & 0.0058 \\
+ & & & Nelder-Mead & Low (6) & Converged & 9 & 0 & 1 & 4 & 0.0911 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (1) & Converged & 7 & 0 & 0 & 3 & 0.0065 \\
+ & & & Nelder-Mead & Low (5) & Converged & 11 & 0 & 0 & 5 & 0.0742 \\
+\midrule
+\multirow{12}{*}{\rotatebox[origin=c]{90}{\textbf{KARMA}}} & \multirow{4}{*}{logit} & \multirow{2}{*}{Yes} & L-BFGS-B & Moderate (22) & Fallback & 10 & 0 & 1 & 7 & 0.0065 \\
+ & & & Nelder-Mead & Moderate (21) & Fallback & 12 & 0 & 0 & 9 & 0.0428 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (16) & Fallback & 11 & 0 & 0 & 7 & 0.0074 \\
+ & & & Nelder-Mead & Low (16) & Converged & 12 & 0 & 0 & 7 & 0.0010 \\
+\cmidrule{2-11}
+ & \multirow{4}{*}{loglog} & \multirow{2}{*}{Yes} & L-BFGS-B & Moderate (22) & Fallback & 12 & 0 & 2 & 8 & 0.0234 \\
+ & & & Nelder-Mead & Low (19) & Converged & 12 & 0 & 1 & 8 & $<0.001$ \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (19) & Fallback & 11 & 0 & 0 & 9 & 0.0878 \\
+ & & & Nelder-Mead & Low (16) & Converged & 11 & 0 & 0 & 10 & 0.0878 \\
+\cmidrule{2-11}
+ & \multirow{4}{*}{cloglog} & \multirow{2}{*}{Yes} & L-BFGS-B & Moderate (23) & Fallback & 11 & 0 & 1 & 7 & 0.0091 \\
+ & & & Nelder-Mead & Low (15) & Fallback & 12 & 12 & 2 & 15 & 0.1091 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (13) & Fallback & 7 & 0 & 0 & 6 & $<0.001$ \\
+ & & & Nelder-Mead & Low (14) & Converged & 9 & 0 & 0 & 6 & $<0.001$ \\
+\midrule
+\multirow{12}{*}{\rotatebox[origin=c]{90}{\textbf{$\beta$ARMA}}} & \multirow{4}{*}{logit} & \multirow{2}{*}{Yes} & L-BFGS-B & Stable & Converged & 10 & 12 & 2 & 12 & 0.0679 \\
+ & & & Nelder-Mead & Low (16) & Converged & 10 & 0 & 2 & 10 & 0.0125 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (2) & Converged & 8 & 11 & 0 & 9 & 0.1060 \\
+ & & & Nelder-Mead & Low (16) & Converged & 8 & 0 & 0 & 7 & 0.0881 \\
+\cmidrule{2-11}
+ & \multirow{4}{*}{loglog} & \multirow{2}{*}{Yes} & L-BFGS-B & Stable & Converged & 9 & 12 & 2 & 11 & 0.0594 \\
+ & & & Nelder-Mead & Low (19) & Fail & 9 & 12 & 2 & 11 & 0.0594 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Low (1) & Converged & 11 & 0 & 0 & 8 & 0.0200 \\
+ & & & Nelder-Mead & Low (17) & Converged & 11 & 0 & 0 & 8 & $<0.001$ \\
+\cmidrule{2-11}
+ & \multirow{4}{*}{cloglog} & \multirow{2}{*}{Yes} & L-BFGS-B & Stable & Converged & 10 & 1 & 2 & 11 & 0.0864 \\
+ & & & Nelder-Mead & Low (19) & Fail & 10 & 1 & 2 & 11 & 0.0864 \\
+\cmidrule{3-11}
+ & & \multirow{2}{*}{No} & L-BFGS-B & Stable & Converged & 8 & 12 & 0 & 9 & 0.0152 \\
+ & & & Nelder-Mead & Low (16) & Converged & 9 & 0 & 0 & 7 & $<0.001$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
