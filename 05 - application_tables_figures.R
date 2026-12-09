@@ -52,6 +52,11 @@ source("00 - functions.R")
 # ------------------------------------------------------------------------------
 
 n_cores <- 7L    # cores for Figure 11 bootstrap PIs (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "05 - application_tables_figures.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
 n_boot  <- 1000L # bootstrap samples for Figure 11 90% prediction intervals
 pi_alpha <- 0.10
 pi_seed  <- 2025L

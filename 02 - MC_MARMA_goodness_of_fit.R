@@ -46,7 +46,12 @@ n_max   <- 500L
 ns      <- c(100L, 200L, 500L)
 control <- list(method = "L-BFGS-B", maxit = 10000L)
 seed    <- 2024L
-n_cores <- 7L # or max(1L, parallel::detectCores() - 1L)
+n_cores <- 7L # Number of CPU cores for parallel execution (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "02 - MC_MARMA_goodness_of_fit.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
 
 # All 9 parameter configurations in Table 4
 # Case 5 (alpha = 0.5, phi = 0.8, theta = -0.2) uses threshold = 1 - 1e-10

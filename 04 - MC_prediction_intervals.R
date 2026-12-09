@@ -48,7 +48,12 @@ ns      <- c(100L, 200L, 500L)
 levels  <- c(0.01, 0.05, 0.10)
 control <- list(method = "L-BFGS-B", maxit = 10000L)
 seed    <- 2024L
-n_cores <- 7L # or max(1L, parallel::detectCores() - 1L)
+n_cores <- 7L # Number of CPU cores for parallel execution (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "04 - MC_prediction_intervals.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
 
 scenarios <- data.frame(
   model = c("Model 1", "Model 2", "Model 3", "Model 4"),

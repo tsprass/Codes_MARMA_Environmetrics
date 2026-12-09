@@ -49,7 +49,12 @@ max_tries     <- 50L
 alpha_level   <- 0.05
 control       <- list(method = "L-BFGS-B", maxit = 10000L)
 seed          <- 1234L
-n_cores       <- 7L    # or max(1L, parallel::detectCores() - 1L)
+n_cores       <- 7L    # Number of CPU cores for parallel execution (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "03 - MC_bootstrap_CI.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
 include_phi08 <- FALSE # TRUE includes Cases 2, 5, 7 (|phi| = 0.8)
 
 # All 9 parameter configurations (preserving Case IDs 1 to 9 from Table 1 / Fig. 5).
